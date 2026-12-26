@@ -202,8 +202,8 @@ export const StateVector = ({ statevector, probabilities, numQubits = 2 }) => {
 
         /* Ket State Box (Dirac Notation Display) */
         .ket-state-box {
-          background: rgba(13, 19, 42, 0.7);
-          border: 1px solid rgba(0, 242, 254, 0.25);
+          background: var(--bg-tertiary);
+          border: 1px solid var(--border-medium);
           border-radius: var(--radius-md);
           padding: 16px 20px;
           display: flex;
@@ -213,7 +213,6 @@ export const StateVector = ({ statevector, probabilities, numQubits = 2 }) => {
           font-family: var(--font-mono);
           font-size: 16px;
           line-height: 1.5;
-          box-shadow: inset 0 0 16px rgba(0, 242, 254, 0.05);
         }
 
         .ket-state-prefix {

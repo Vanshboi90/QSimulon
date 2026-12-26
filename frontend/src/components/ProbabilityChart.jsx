@@ -106,12 +106,12 @@ export const ProbabilityChart = ({ probabilities, numQubits = 2 }) => {
         .bar-track {
           flex: 1;
           width: 100%;
-          background: rgba(255, 255, 255, 0.03);
+          background: var(--bg-tertiary);
           border-radius: var(--radius-sm) var(--radius-sm) 0 0;
           display: flex;
           align-items: flex-end;
           position: relative;
-          border: 1px solid rgba(148, 163, 184, 0.08);
+          border: 1px solid var(--border-subtle);
           border-bottom: 2px solid var(--cyan-400);
         }
 
@@ -122,18 +122,16 @@ export const ProbabilityChart = ({ probabilities, numQubits = 2 }) => {
         }
 
         .active-fill {
-          background: linear-gradient(180deg, #00f2fe 0%, #2563eb 100%);
-          box-shadow: 0 0 16px rgba(0, 242, 254, 0.4);
+          background: linear-gradient(180deg, #0284c7 0%, #2563eb 100%);
         }
 
         .zero-fill {
-          background: rgba(255, 255, 255, 0.05);
+          background: var(--border-subtle);
           height: 2px !important;
         }
 
         .bar-column:hover .active-fill {
-          background: linear-gradient(180deg, #38bdf8 0%, #7e22ce 100%);
-          box-shadow: 0 0 20px rgba(0, 242, 254, 0.7);
+          background: linear-gradient(180deg, #0369a1 0%, #1d4ed8 100%);
         }
 
         .bar-x-label {

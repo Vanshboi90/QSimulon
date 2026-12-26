@@ -10,7 +10,9 @@ import {
   Info, 
   RefreshCw, 
   Layers,
-  ChevronDown
+  ChevronDown,
+  Sun,
+  Moon
 } from 'lucide-react';
 import { PRESET_CIRCUITS } from '../utils/presets';
 
@@ -20,7 +22,9 @@ export const Navbar = ({
   backendStatus, 
   backendInfo, 
   checkBackendHealth, 
-  onLoadPreset 
+  onLoadPreset,
+  theme = 'light',
+  onToggleTheme
 }) => {
   const isConnected = backendStatus === 'connected';
   const isChecking = backendStatus === 'checking';
@@ -97,6 +101,18 @@ export const Navbar = ({
           </div>
         </div>
 
+        {/* Theme Toggle */}
+        {onToggleTheme && (
+          <button
+            className="btn-icon"
+            onClick={onToggleTheme}
+            title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+            aria-label="Toggle color theme"
+          >
+            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+          </button>
+        )}
+
         {/* Backend Status Badge */}
         <div 
           className={`backend-status-badge ${isConnected ? 'connected' : isChecking ? 'checking' : 'offline'}`}
@@ -127,9 +143,9 @@ export const Navbar = ({
       <style>{`
         .navbar-container {
           height: var(--header-height);
-          background: rgba(7, 9, 19, 0.85);
-          backdrop-filter: blur(20px);
-          -webkit-backdrop-filter: blur(20px);
+          background: var(--bg-glass-strong);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
           border-bottom: 1px solid var(--border-subtle);
           display: flex;
           align-items: center;
@@ -157,13 +173,12 @@ export const Navbar = ({
           width: 38px;
           height: 38px;
           border-radius: var(--radius-md);
-          background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(147, 51, 234, 0.2));
-          border: 1px solid rgba(0, 242, 254, 0.35);
+          background: var(--bg-tertiary);
+          border: 1px solid var(--border-medium);
           display: flex;
           align-items: center;
           justify-content: center;
           color: var(--cyan-400);
-          box-shadow: 0 0 16px rgba(0, 242, 254, 0.25);
         }
 
         .brand-text {
@@ -177,9 +192,7 @@ export const Navbar = ({
           font-size: 20px;
           font-weight: 800;
           letter-spacing: -0.03em;
-          background: linear-gradient(135deg, #ffffff 30%, var(--cyan-400) 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
+          color: var(--text-primary);
         }
 
         .brand-tag {
@@ -213,15 +226,14 @@ export const Navbar = ({
 
         .nav-link-btn:hover {
           color: var(--text-primary);
-          background: rgba(255, 255, 255, 0.05);
+          background: var(--bg-tertiary);
         }
 
         .nav-link-btn.active {
-          color: var(--cyan-400);
-          background: rgba(0, 242, 254, 0.1);
-          border: 1px solid rgba(0, 242, 254, 0.25);
+          color: var(--cyan-500);
+          background: rgba(2, 132, 199, 0.08);
+          border: 1px solid var(--border-accent);
           font-weight: 600;
-          box-shadow: 0 0 12px rgba(0, 242, 254, 0.12);
         }
 
         .navbar-right {
@@ -313,7 +325,7 @@ export const Navbar = ({
           border-radius: var(--radius-full);
           font-size: 12px;
           font-weight: 600;
-          background: rgba(15, 23, 42, 0.8);
+          background: var(--bg-tertiary);
           border: 1px solid var(--border-subtle);
           transition: all var(--transition-fast);
         }

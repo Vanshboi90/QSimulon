@@ -451,7 +451,7 @@ export const CircuitGrid = ({
           padding: 16px;
           border-radius: var(--radius-lg);
           overflow: hidden;
-          background: rgba(10, 15, 33, 0.7);
+          background: var(--bg-card);
           transition: all 0.2s ease-in-out;
         }
 
@@ -542,10 +542,10 @@ export const CircuitGrid = ({
           flex-direction: column;
           position: sticky;
           left: 0;
-          background: #090d20;
+          background: var(--bg-secondary);
           z-index: 20;
           border-right: 1px solid var(--border-subtle);
-          box-shadow: 4px 0 12px rgba(0, 0, 0, 0.3);
+          box-shadow: 4px 0 12px rgba(15, 23, 42, 0.05);
         }
 
         .label-header {
@@ -565,11 +565,11 @@ export const CircuitGrid = ({
           font-family: var(--font-mono);
           font-weight: 700;
           font-size: 13px;
-          color: var(--cyan-400);
-          background: rgba(0, 242, 254, 0.1);
+          color: var(--cyan-500);
+          background: rgba(2, 132, 199, 0.08);
           padding: 3px 8px;
           border-radius: var(--radius-sm);
-          border: 1px solid rgba(0, 242, 254, 0.25);
+          border: 1px solid var(--border-accent);
         }
 
         .ket-zero {

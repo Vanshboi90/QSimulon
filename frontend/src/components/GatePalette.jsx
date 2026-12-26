@@ -289,35 +289,34 @@ export const GatePalette = ({ selectedGate, onSelectGate }) => {
           gap: 10px;
           padding: 6px 8px;
           border-radius: var(--radius-md);
-          background: rgba(255, 255, 255, 0.02);
+          background: transparent;
           border: 1px solid transparent;
           cursor: pointer;
           transition: all var(--transition-fast);
         }
 
         .gate-palette-item:hover {
-          background: rgba(255, 255, 255, 0.06);
+          background: var(--bg-tertiary);
           border-color: var(--border-subtle);
           transform: translateX(2px);
         }
 
         .gate-palette-item.selected {
-          background: rgba(0, 242, 254, 0.12);
+          background: rgba(2, 132, 199, 0.08);
           border-color: var(--cyan-400);
-          box-shadow: 0 0 14px rgba(0, 242, 254, 0.25);
         }
 
         .gate-box {
           width: 38px;
           height: 38px;
           border-radius: var(--radius-sm);
-          background: linear-gradient(135deg, #162044 0%, #0d132a 100%);
-          border: 1px solid rgba(0, 242, 254, 0.3);
+          background: var(--bg-tertiary);
+          border: 1px solid var(--border-medium);
           display: flex;
           align-items: center;
           justify-content: center;
           position: relative;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+          box-shadow: var(--shadow-sm);
           flex-shrink: 0;
           cursor: pointer;
           transition: all var(--transition-fast);
@@ -326,8 +325,7 @@ export const GatePalette = ({ selectedGate, onSelectGate }) => {
         .gate-palette-item.selected .gate-box,
         .collapsed-gate-box.selected {
           border-color: var(--cyan-400);
-          background: linear-gradient(135deg, rgba(0, 242, 254, 0.25), rgba(147, 51, 234, 0.25));
-          box-shadow: 0 0 12px rgba(0, 242, 254, 0.4);
+          background: rgba(2, 132, 199, 0.14);
         }
 
         .gate-symbol {

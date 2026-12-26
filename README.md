@@ -47,6 +47,25 @@ For a deep dive into module dependencies, canonical JSON schemas, and data-flow 
 
 ---
 
+## 📸 Screenshots
+
+| Quantum Circuit Composer | Simulation Results & Statevector |
+|---|---|
+| ![Simulator Workspace](docs/screenshots/simulator-workspace.png) | ![Simulator Results](docs/screenshots/simulator-results.png) |
+
+| 3D Bloch Sphere Representation | Home & Code Export |
+|---|---|
+| ![3D Bloch Sphere](docs/screenshots/bloch-sphere.png) | ![Home Page](docs/screenshots/home-page.png) |
+
+<details>
+<summary>More views: Code Export</summary>
+
+![Code Export](docs/screenshots/code-export.png)
+
+</details>
+
+---
+
 ## 🚀 Features
 
 - **Interactive Circuit Composer**: Multi-qubit grid with single-qubit, parameterized rotation, controlled, and measurement gates, plus built-in circuit presets.

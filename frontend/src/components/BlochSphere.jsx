@@ -71,14 +71,14 @@ export const BlochSphere = ({ blochData, numQubits = 2 }) => {
       ctx.fill();
 
       // Outer boundary ring
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.4)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
       ctx.stroke();
 
       // Equator circle (XY plane)
-      ctx.strokeStyle = 'rgba(0, 242, 254, 0.3)';
+      ctx.strokeStyle = 'rgba(0, 242, 254, 0.38)';
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
@@ -90,7 +90,7 @@ export const BlochSphere = ({ blochData, numQubits = 2 }) => {
       ctx.stroke();
 
       // Meridian circle (XZ plane)
-      ctx.strokeStyle = 'rgba(168, 85, 247, 0.25)';
+      ctx.strokeStyle = 'rgba(168, 85, 247, 0.32)';
       ctx.beginPath();
       for (let angle = 0; angle <= Math.PI * 2; angle += 0.05) {
         const p = project(Math.cos(angle), 0, Math.sin(angle));
@@ -119,7 +119,7 @@ export const BlochSphere = ({ blochData, numQubits = 2 }) => {
       drawAxis(1, 0, 0, '#fb7185', '+X');
       drawAxis(0, 1, 0, '#4ade80', '+Y');
       drawAxis(0, 0, 1, '#38bdf8', '+Z |0⟩');
-      drawAxis(0, 0, -1, '#64748b', '-Z |1⟩');
+      drawAxis(0, 0, -1, '#94a3b8', '-Z |1⟩');
 
       // Draw State Vector Arrow
       const origin = project(0, 0, 0);
@@ -127,7 +127,7 @@ export const BlochSphere = ({ blochData, numQubits = 2 }) => {
 
       // Shadow projection on XY plane
       const shadow = project(x, y, 0);
-      ctx.strokeStyle = 'rgba(0, 242, 254, 0.15)';
+      ctx.strokeStyle = 'rgba(0, 242, 254, 0.22)';
       ctx.lineWidth = 1;
       ctx.setLineDash([2, 2]);
       ctx.beginPath();
@@ -282,12 +282,26 @@ export const BlochSphere = ({ blochData, numQubits = 2 }) => {
           gap: 16px;
         }
 
+        .bloch-sphere-card {
+          background: #0b1022;
+          border: 1px solid rgba(148, 163, 184, 0.2);
+          color: #f1f5f9;
+        }
+
+        .bloch-sphere-card .card-title {
+          color: #f1f5f9;
+        }
+
+        .bloch-sphere-card .text-cyan-400 {
+          color: #00f2fe;
+        }
+
         .bloch-header {
           display: flex;
           align-items: center;
           justify-content: space-between;
           padding-bottom: 10px;
-          border-bottom: 1px solid var(--border-subtle);
+          border-bottom: 1px solid rgba(148, 163, 184, 0.14);
           flex-wrap: wrap;
           gap: 8px;
         }
@@ -319,18 +333,18 @@ export const BlochSphere = ({ blochData, numQubits = 2 }) => {
           font-family: var(--font-mono);
           font-size: 12px;
           font-weight: 600;
-          color: var(--text-muted);
+          color: #94a3b8;
           transition: all var(--transition-fast);
         }
 
         .qubit-tab-btn:hover {
-          color: var(--text-primary);
+          color: #f1f5f9;
         }
 
         .qubit-tab-btn.active {
           background: rgba(0, 242, 254, 0.15);
-          color: var(--cyan-400);
-          border: 1px solid rgba(0, 242, 254, 0.3);
+          color: #00f2fe;
+          border: 1px solid rgba(0, 242, 254, 0.35);
         }
 
         .bloch-content-grid {
@@ -350,8 +364,8 @@ export const BlochSphere = ({ blochData, numQubits = 2 }) => {
         .bloch-canvas {
           cursor: grab;
           border-radius: var(--radius-md);
-          background: rgba(5, 8, 20, 0.5);
-          border: 1px solid var(--border-subtle);
+          background: #050814;
+          border: 1px solid rgba(148, 163, 184, 0.18);
         }
 
         .bloch-canvas:active {
@@ -363,7 +377,7 @@ export const BlochSphere = ({ blochData, numQubits = 2 }) => {
           align-items: center;
           gap: 4px;
           font-size: 11px;
-          color: var(--text-muted);
+          color: #94a3b8;
           margin-top: 6px;
         }
 
@@ -376,7 +390,7 @@ export const BlochSphere = ({ blochData, numQubits = 2 }) => {
         .coords-header {
           font-size: 13px;
           font-weight: 700;
-          color: var(--cyan-400);
+          color: #00f2fe;
         }
 
         .coord-metric-row {
@@ -387,7 +401,7 @@ export const BlochSphere = ({ blochData, numQubits = 2 }) => {
 
         .coord-label {
           font-size: 11.5px;
-          color: var(--text-muted);
+          color: #94a3b8;
           font-weight: 600;
         }
 
@@ -403,14 +417,14 @@ export const BlochSphere = ({ blochData, numQubits = 2 }) => {
           font-weight: 600;
           padding: 4px 8px;
           border-radius: var(--radius-sm);
-          background: rgba(255, 255, 255, 0.04);
-          border: 1px solid var(--border-subtle);
-          color: var(--text-primary);
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(148, 163, 184, 0.18);
+          color: #f1f5f9;
         }
 
-        .tag-x { border-color: rgba(251, 113, 133, 0.3); color: var(--rose-400); }
-        .tag-y { border-color: rgba(74, 222, 128, 0.3); color: var(--green-400); }
-        .tag-z { border-color: rgba(56, 189, 248, 0.3); color: var(--blue-400); }
+        .tag-x { border-color: rgba(251, 113, 133, 0.35); color: #fb7185; }
+        .tag-y { border-color: rgba(74, 222, 128, 0.35); color: #4ade80; }
+        .tag-z { border-color: rgba(56, 189, 248, 0.35); color: #38bdf8; }
 
         .purity-indicator {
           display: flex;
@@ -421,14 +435,14 @@ export const BlochSphere = ({ blochData, numQubits = 2 }) => {
         .purity-bar-bg {
           flex: 1;
           height: 6px;
-          background: rgba(255, 255, 255, 0.05);
+          background: rgba(255, 255, 255, 0.08);
           border-radius: 3px;
           overflow: hidden;
         }
 
         .purity-bar-fill {
           height: 100%;
-          background: var(--gradient-quantum);
+          background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
           border-radius: 3px;
         }
 
@@ -436,7 +450,7 @@ export const BlochSphere = ({ blochData, numQubits = 2 }) => {
           font-family: var(--font-mono);
           font-size: 11.5px;
           font-weight: 600;
-          color: var(--text-secondary);
+          color: #cbd5e1;
         }
 
         .bloch-pole-legend {
@@ -444,9 +458,9 @@ export const BlochSphere = ({ blochData, numQubits = 2 }) => {
           flex-direction: column;
           gap: 4px;
           padding-top: 8px;
-          border-top: 1px solid var(--border-subtle);
+          border-top: 1px solid rgba(148, 163, 184, 0.14);
           font-size: 11px;
-          color: var(--text-muted);
+          color: #94a3b8;
         }
 
         .pole-item {

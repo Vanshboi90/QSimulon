@@ -57,9 +57,9 @@ export const Gate = ({
           width: 44px;
           height: 44px;
           border-radius: var(--radius-sm);
-          background: linear-gradient(135deg, #1b264f 0%, #0d1532 100%);
-          border: 1px solid rgba(0, 242, 254, 0.4);
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+          background: #f0f9ff;
+          border: 1.5px solid var(--cyan-400);
+          box-shadow: var(--shadow-sm);
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -71,31 +71,31 @@ export const Gate = ({
         }
 
         .circuit-gate-box:hover {
-          border-color: var(--cyan-400);
-          box-shadow: 0 0 16px rgba(0, 242, 254, 0.35);
-          transform: scale(1.06);
+          border-color: var(--cyan-500);
+          box-shadow: var(--shadow-md);
+          transform: scale(1.05);
         }
 
         .circuit-gate-box.selected {
-          border-color: var(--cyan-400);
-          box-shadow: 0 0 18px rgba(0, 242, 254, 0.5);
+          border-color: var(--cyan-500);
+          box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
         }
 
         .circuit-gate-box.parameterized {
-          border-color: rgba(168, 85, 247, 0.5);
-          background: linear-gradient(135deg, #231846 0%, #110d28 100%);
+          border-color: var(--purple-400);
+          background: #f5f3ff;
         }
 
         .circuit-gate-box.measurement {
-          border-color: rgba(245, 158, 11, 0.6);
-          background: linear-gradient(135deg, #342109 0%, #1a1003 100%);
+          border-color: var(--amber-500);
+          background: #fffbeb;
         }
 
         .gate-symbol-text {
           font-family: var(--font-mono);
           font-size: 14px;
           font-weight: 700;
-          color: var(--cyan-400);
+          color: var(--cyan-500);
         }
 
         .circuit-gate-box.parameterized .gate-symbol-text {

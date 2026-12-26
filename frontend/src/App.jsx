@@ -17,6 +17,7 @@ const QuantumSimApp = () => {
   const { showToast } = useToast();
 
   const [currentPage, setCurrentPage] = useState('simulator');
+  const [theme, setTheme] = useState(() => localStorage.getItem('qsimulon_theme') || 'light');
   const [backendStatus, setBackendStatus] = useState('checking'); // 'connected' | 'offline' | 'checking'
   const [backendInfo, setBackendInfo] = useState({});
 
@@ -36,6 +37,13 @@ const QuantumSimApp = () => {
   // Matrix state
   const [matrixData, setMatrixData] = useState(null);
   const [isMatrixLoading, setIsMatrixLoading] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('qsimulon_theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
 
   // 1. Health check on load and periodic ping
   const checkBackendHealth = useCallback(async () => {
@@ -145,6 +153,8 @@ const QuantumSimApp = () => {
         backendInfo={backendInfo}
         checkBackendHealth={checkBackendHealth}
         onLoadPreset={handleLoadPreset}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       {/* Backend Offline Warning Banner */}
@@ -252,14 +262,14 @@ const QuantumSimApp = () => {
         }
 
         .offline-warning-banner {
-          background: rgba(244, 63, 94, 0.12);
-          border-bottom: 1px solid rgba(244, 63, 94, 0.35);
+          background: #fef2f2;
+          border-bottom: 1px solid #fecaca;
           padding: 10px 24px;
           display: flex;
           align-items: center;
           justify-content: space-between;
           font-size: 13px;
-          color: #fecdd3;
+          color: #991b1b;
           flex-wrap: wrap;
           gap: 12px;
         }
@@ -271,10 +281,10 @@ const QuantumSimApp = () => {
         }
 
         .offline-warning-banner code {
-          background: rgba(0, 0, 0, 0.3);
+          background: #fee2e2;
           padding: 2px 6px;
           border-radius: 4px;
-          color: #fff;
+          color: #7f1d1d;
           font-family: var(--font-mono);
           font-size: 12px;
         }

@@ -70,9 +70,9 @@ export const ControlGate = ({ cell, onRemove }) => {
           width: 40px;
           height: 40px;
           border-radius: var(--radius-sm);
-          background: linear-gradient(135deg, #1b264f 0%, #0d1532 100%);
-          border: 1px solid var(--cyan-400);
-          box-shadow: 0 0 14px rgba(0, 242, 254, 0.4);
+          background: #f0f9ff;
+          border: 1.5px solid var(--cyan-400);
+          box-shadow: var(--shadow-sm);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -82,7 +82,7 @@ export const ControlGate = ({ cell, onRemove }) => {
           font-family: var(--font-mono);
           font-size: 18px;
           font-weight: 700;
-          color: var(--cyan-400);
+          color: var(--cyan-500);
         }
 
         .node-remove-btn {

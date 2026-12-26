@@ -235,7 +235,7 @@ export const Home = ({ onNavigate, onLoadPreset }) => {
 
         .hero-gradient-text {
           display: block;
-          background: linear-gradient(135deg, #00f2fe 0%, #a855f7 50%, #f43f5e 100%);
+          background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           margin-top: 6px;
@@ -272,7 +272,7 @@ export const Home = ({ onNavigate, onLoadPreset }) => {
           display: flex;
           flex-direction: column;
           gap: 16px;
-          background: rgba(12, 17, 36, 0.85);
+          background: var(--bg-card);
         }
 
         .preview-top-bar {
@@ -328,7 +328,7 @@ export const Home = ({ onNavigate, onLoadPreset }) => {
         .p-wire-line {
           flex: 1;
           height: 2px;
-          background: linear-gradient(90deg, rgba(0, 242, 254, 0.4), rgba(168, 85, 247, 0.4));
+          background: var(--border-medium);
           display: flex;
           align-items: center;
           justify-content: space-around;
@@ -345,13 +345,13 @@ export const Home = ({ onNavigate, onLoadPreset }) => {
           font-family: var(--font-mono);
           font-weight: 700;
           font-size: 13px;
-          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+          box-shadow: var(--shadow-sm);
         }
 
         .p-gate-cyan {
-          background: linear-gradient(135deg, #1b264f 0%, #0d1532 100%);
+          background: var(--bg-tertiary);
           border: 1px solid var(--cyan-400);
-          color: var(--cyan-400);
+          color: var(--cyan-500);
         }
 
         .p-gate-empty {
@@ -363,16 +363,15 @@ export const Home = ({ onNavigate, onLoadPreset }) => {
           height: 14px;
           border-radius: 50%;
           background: var(--cyan-400);
-          box-shadow: 0 0 10px rgba(0, 242, 254, 0.8);
         }
 
         .p-target-box {
           width: 34px;
           height: 34px;
           border-radius: 6px;
-          background: linear-gradient(135deg, #1b264f 0%, #0d1532 100%);
+          background: var(--bg-tertiary);
           border: 1px solid var(--cyan-400);
-          color: var(--cyan-400);
+          color: var(--cyan-500);
           display: flex;
           align-items: center;
           justify-content: center;

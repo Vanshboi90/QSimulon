@@ -59,28 +59,23 @@ export const ToastProvider = ({ children }) => {
           gap: 12px;
           padding: 12px 16px;
           border-radius: var(--radius-md);
-          background: rgba(13, 20, 42, 0.95);
-          backdrop-filter: blur(12px);
+          background: var(--bg-modal);
           border: 1px solid var(--border-medium);
           box-shadow: var(--shadow-lg);
           color: var(--text-primary);
           font-size: 14px;
         }
         .toast-success {
-          border-color: rgba(74, 222, 128, 0.4);
-          box-shadow: 0 0 16px rgba(74, 222, 128, 0.15);
+          border-color: rgba(22, 163, 74, 0.4);
         }
         .toast-error {
-          border-color: rgba(251, 113, 133, 0.4);
-          box-shadow: 0 0 16px rgba(251, 113, 133, 0.2);
+          border-color: rgba(225, 29, 72, 0.4);
         }
         .toast-warning {
-          border-color: rgba(251, 191, 36, 0.4);
-          box-shadow: 0 0 16px rgba(251, 191, 36, 0.15);
+          border-color: rgba(217, 119, 6, 0.4);
         }
         .toast-info {
-          border-color: rgba(0, 242, 254, 0.4);
-          box-shadow: 0 0 16px rgba(0, 242, 254, 0.15);
+          border-color: rgba(2, 132, 199, 0.4);
         }
         .toast-message {
           flex: 1;
